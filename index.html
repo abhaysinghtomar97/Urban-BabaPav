@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Badapav - Taste of Mumbai Streets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: -0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,.1), rgba(5,0,5,4)), 
+                        url('assets/urban.webp');
+            background-size: contain;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+        }
+
+        
+        section {
+            padding: 4rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #d4691a;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        
+        .menu {
+            background: #fef5e7;
+        }
+
+        .menu-categories {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .category h3 {
+            font-size: 2rem;
+            color: #8b4513;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #ff6b35;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .menu-item h4 {
+            font-size: 1.3rem;
+            color: #d4691a;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ff6b35;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: #8b4513;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+       
+        .contact {
+            background: #fef5e7;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-item h4 {
+            font-size: 1.3rem;
+            color: #d4691a;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,107,53,0.3);
+        }
+
+   
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+     
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        
+        section {
+            scroll-margin-top: 100px;
+        }
+        .title {
+            height: 200px;
+            width: 100%;
+        }
+        img{
+            height: 100%;
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+
+        }
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="header-container">
+            <div>
+                <div class="logo">Urban Badapav</div>
+                <div class="tagline">Taste of Mumbai Streets</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Urban Badapav</h1>
+            <p>Authentic Mumbai Street Food Experience</p>
+            <a href="#menu" class="cta-btn">Order Now</a>
+        </div>
+    </section>
+
+   
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            
+            <div class="menu-categories">
+               
+                <div class="category">
+                    <h3>Starters</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <h4>Samosa Pav</h4>
+                            <p>Crispy samosa served with fresh pav and tangy chutneys</p>
+                            <div class="price">₹40</div>
+                        </div>
+                        <div class="menu-item">
+                            <h4>Bhel Puri</h4>
+                            <p>Mumbai's favorite street snack with puffed rice and chutneys</p>
+                            <div class="price">₹50</div>
+                        </div>
+                        <div class="menu-item">
+                            <h4>Pani Puri</h4>
+                            <p>6 pieces of crispy puris with spicy flavored water</p>
+                            <div class="price">₹30</div>
+                        </div>
+                        <div class="menu-item">
+                            <h4>Misal Pav</h4>
+                            <p>Spicy sprouted lentils curry served with pav</p>
+                            <div class="price">₹60</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="category">
+                    <h3> Special Badapavs</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="title">
+                                <img src="assets/classis_badapav.jpeg" alt="Classic Vada Pav" class="src">
+                            </div>
+                            <h4>Classic Vada Pav</h4>
+                            <p>Traditional Mumbai vada pav with green and tamarind chutney</p>
+                            <div class="price">₹25</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="title">
+                                <img src="assets/cheese_vada_pav.jpg" alt="Cheese Vada Pav" class="src">
+                            </div>
+                            <h4>Cheese Vada Pav</h4>
+                            <p>Classic vada pav loaded with melted cheese</p>
+                            <div class="price">₹45</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="title">
+                                <img src="assets/schezwan_vada pav.jpg" alt="Classic Vada Pav" class="src">
+                            </div>
+                            <h4>Schezwan Vada Pav</h4>
+                            <p>Spicy Schezwan sauce makes this vada pav extra special</p>
+                            <div class="price">₹35</div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="title">
+                                <img src="assets/tandoori_badapav.jpg" alt="Classic Vada Pav" class="src">
+                            </div>
+                            <h4>Tandoori Vada Pav</h4>
+                            <p>Grilled pav with tandoori-flavored vada and special sauce</p>
+                            <div class="price">₹40</div>
+                        </div>
+                    </div>
+                </div>
+                
+               
+                <div class="category">
+                    <h3> Drinks & Desserts</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                           
+                            <h4>Masala Chai</h4>
+                            <p>Authentic Mumbai cutting chai with perfect spice blend</p>
+                            <div class="price">₹15</div>
+                        </div>
+                        <div class="menu-item">
+                            
+                            <h4>Fresh Lime Soda</h4>
+                            <p>Refreshing lime soda - sweet, salt, or masala</p>
+                            <div class="price">₹25</div>
+                        </div>
+                        <div class="menu-item">
+                            
+                            <h4>Gulab Jamun</h4>
+                            <p>Soft and spongy sweet balls in sugar syrup (2 pieces)</p>
+                            <div class="price">₹30</div>
+                        </div>
+                        <div class="menu-item">
+                            
+                            <h4>Kulfi</h4>
+                            <p>Traditional Indian ice cream with cardamom and pistachios</p>
+                            <div class="price">₹35</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Story</h3>
+                    <p>Urban Badapav was born from a passion for authentic Mumbai street food. We bring the vibrant flavors and bustling energy of PSIT streets directly to your plate. Our journey started with a simple mission: to serve the most authentic vada pav and street food experience outside of KANPUR.</p>
+                    <br>
+                    <p>Every bite tells a story of PSIT's rich culinary heritage. From our signature vada pav to innovative fusion varieties, we maintain the authentic taste while adding our own creative touch. Experience the true essence of PSIT street food culture at Urban Badapav.</p>
+                </div>
+                <div class="about-image">
+                    <div>
+                        <h4>CREDITS:- </h4>
+                        <p>Abhay Singh Tomar</p>
+                        <p>Laxmi Singh</p>
+                        <p>Aman Trivedi</p>
+                        <p>Akshi Vashistha</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <h4>Address</h4>
+                    <p>Infront Boys Hostel C</p>
+                    <p>PSIT, Bhautipratappur- 209305</p>
+                    <p>Kanpur, India</p>
+                </div>
+                <div class="contact-item">
+                    <h4> Contact</h4>
+                    <p>Phone: +91 xxxxxxxxxxx</p>
+                    <p>Email: hello@urbanbadapav.com</p>
+                    <p>WhatsApp: +91 xxxxxxxxxx</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Opening Hours</h4>
+                    <p>Monday - Sunday</p>
+                    <p>10:00 AM - 9:00 PM</p>
+                    <p>No holidays - Always serving!</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Follow Us</h4>
+                    <p>Stay connected for updates</p>
+                    <div class="social-links">
+                        <a href="#"></a>
+                        <a href="#"></a>
+                        <a href="#"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Urban Badapav. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+       
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'linear-gradient(135deg, #ff6b35, #f7931e)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
